@@ -7,16 +7,28 @@
 	<QRY_SettingsResourceModifier>Modificateur de ressource: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
 	<QRY_SettingsChunkChance>Chance de morceau: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
 	<QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; opérations minières avant que la carrière ne soit inutilisable</QRY_DepletionLabel>
+	<QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;Infinies&lt;/color&gt;&lt;/b&gt; opérations minières (la carrière ne s'épuise jamais)</QRY_DepletionLabelInfinite>
 	<QRY_DictionaryLabel>Objets exploitables et chances</QRY_DictionaryLabel>
 	
 	<QRY_TooltipLetter>Sélectionnez si la lettre de remise en état du sol a déjà été envoyée ou non. Si faux, la lettre sera envoyée la première fois qu'une carrière est déconstruite.</QRY_TooltipLetter>
 	<QRY_TooltipJunkChance>Chance d'obtenir des ordures. Si les déchets ne sont pas extraits, une ressource aléatoire sera extraite.</QRY_TooltipJunkChance>
 	<QRY_TooltipResourceModifier>Modificateur appliqué aux ressources extraites</QRY_TooltipResourceModifier>
 	<QRY_TooltipChunkChance>Chance d'obtenir un morceau. Si des déchets sont extraits, c'est la chance d'obtenir des morceaux au lieu de gravats. \n\nLes blocs de minage utilisent la chance des morceaux pour déterminer si une quantité suffisante de pierre a été extraite pour former des blocs</QRY_TooltipChunkChance>
+
+	<QRY_TooltipStopAtPercent>Arrête les colons travaillant dans la carrière lorsque le pourcentage défini est dépassé.</QRY_TooltipStopAtPercent>
+	<QRY_SettingsStopAtPercent>Arrêter à {0}% de capacité</QRY_SettingsStopAtPercent>
+
+	<QRY_SettingsMineTimeBase>Ticks d'extraction de base</QRY_SettingsMineTimeBase>
+	<QRY_SettingsMineTimeVar>Ticks de variance max</QRY_SettingsMineTimeVar>
+	<QRY_ToolTipTicksAverage>Temps de base (en ticks) par opération minière</QRY_ToolTipTicksAverage>
+	<QRY_ToolTipTicksVariance>Plus ce nombre est élevé, plus la compétence de minage d'un colon influence le temps nécessaire pour miner</QRY_ToolTipTicksVariance>
 	
-	<QRY_LabelHaulMode>Hauling mode</QRY_LabelHaulMode>
-	<QRY_Haul>Haul mined items.</QRY_Haul>
-	<QRY_NotHaul>Ignore mined items.</QRY_NotHaul>
+	<QRY_LabelHaulMode>Mode de transport</QRY_LabelHaulMode>
+	<QRY_Haul>Transporter les objets extraits.</QRY_Haul>
+	<QRY_NotHaul>Ignorer les objets extraits.</QRY_NotHaul>
+	<QRY_RockTypesAvailable>Pierre exploitable</QRY_RockTypesAvailable>
+	<QRY_Chunks>morceaux</QRY_Chunks>
+	<QRY_Blocks>blocs</QRY_Blocks>
 
 	<QRY_LabelMineResources>Ressources</QRY_LabelMineResources>
 	<QRY_DescriptionMineResources>Désignez la carrière à exploiter pour les ressources. Cliquez pour changer de mode.</QRY_DescriptionMineResources>
@@ -45,10 +57,17 @@
 
 	<QRY_AllowRottable>Autoriser dégradable</QRY_AllowRottable>
 	<QRY_TooltipAllowRottable>Permet d'ajouter des éléments dégradables à la liste des carrières</QRY_TooltipAllowRottable>
+
+	<QRY_SettingsReclaimedSoilFertility>Fertilité du sol restauré</QRY_SettingsReclaimedSoilFertility>
+	<QRY_TooltipReclaimedSoilFertility>Contrôle la fertilité du sol restauré.</QRY_TooltipReclaimedSoilFertility>
+
+	<QRY_PlaceAnywhere>Placer n'importe où</QRY_PlaceAnywhere>
+	<QRY_TooltipPlaceAnywhere>Permet de placer des carrières indépendamment des ressources exploitables.</QRY_TooltipPlaceAnywhere>
 	
 	<QRY_LabelAddThing>Ajouter à la liste</QRY_LabelAddThing>
 	<QRY_LabelRemoveThing>Retirer de la liste</QRY_LabelRemoveThing>
 	<QRY_LabelResetList>Réinitialiser la liste</QRY_LabelResetList>
+	<QRY_RestrictedTo>Limité à</QRY_RestrictedTo>
 	
 	<QRY_MessageSinkhole>Les roches mouvantes de la carrière ont blessé {0}.</QRY_MessageSinkhole>
 

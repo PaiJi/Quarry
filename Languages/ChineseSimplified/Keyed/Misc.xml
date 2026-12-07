@@ -4,42 +4,70 @@
   <QRY_Quarry>采石场 Quarry</QRY_Quarry>
   <QRY_SettingsDepletionPercent>一个采石场可以开采的次数</QRY_SettingsDepletionPercent>
   <QRY_SettingsJunkChance>失败几率(包括产出石块): &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsJunkChance>
+  <QRY_SettingsResourceModifier>资源产出倍率: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
   <QRY_SettingsChunkChance>产出石块的几率: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
   <QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; 次开矿后采矿场将枯竭</QRY_DepletionLabel>
+  <QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;无限&lt;/color&gt;&lt;/b&gt;次开采（采石场永不枯竭）</QRY_DepletionLabelInfinite>
   <QRY_DictionaryLabel>可采到的东西及几率</QRY_DictionaryLabel>
 
-  <QRY_TooltipLetter>可以回填土壤的信息已经发送过，如果没有，请关闭此选项，那么下一次拆除采石场的时候会发送通知</QRY_TooltipLetter>
+  <QRY_TooltipLetter>标记是否已完成“回填土壤”的新手教程。勾选后将不再弹出提示信件；取消勾选则会在下次拆除采石场时再次弹出提醒。</QRY_TooltipLetter>
   <QRY_TooltipJunkChance>挖掘失败的几率，失败后会获得石块或什么都不得到</QRY_TooltipJunkChance>
-  <QRY_TooltipChunkChance>挖掘失败时产出石块的几率，若失败几率为0则无意义</QRY_TooltipChunkChance>
+  <QRY_TooltipResourceModifier>应用于开采出资源数量的倍率修正</QRY_TooltipResourceModifier>
+  <QRY_TooltipChunkChance>挖掘失败时产出石块的几率，若失败几率为0则无意义。\n\n开采石砖模式也会使用该几率来判定是否开采出足够制作石砖的石料</QRY_TooltipChunkChance>
+
+  <QRY_TooltipStopAtPercent>当采石场进度超过设定百分比时，停止殖民者继续开采。</QRY_TooltipStopAtPercent>
+  <QRY_SettingsStopAtPercent>达到 {0}% 容量时停止</QRY_SettingsStopAtPercent>
+
+  <QRY_SettingsMineTimeBase>基础开采耗时（刻）</QRY_SettingsMineTimeBase>
+  <QRY_SettingsMineTimeVar>最大波动耗时（刻）</QRY_SettingsMineTimeVar>
+  <QRY_ToolTipTicksAverage>每次开采操作的基础耗时（单位：刻/ticks）</QRY_ToolTipTicksAverage>
+  <QRY_ToolTipTicksVariance>此数值越高，殖民者的采矿技能对开采耗时的影响就越大</QRY_ToolTipTicksVariance>
 
   <QRY_LabelHaulMode>搬运选项</QRY_LabelHaulMode>
   <QRY_Haul>搬运开采出来的东西</QRY_Haul>
   <QRY_NotHaul>忽略开采出来的东西</QRY_NotHaul>
+  <QRY_RockTypesAvailable>可开采石材</QRY_RockTypesAvailable>
+  <QRY_Chunks>石块</QRY_Chunks>
+  <QRY_Blocks>石砖</QRY_Blocks>
 
   <QRY_LabelMineResources>资源开采模式</QRY_LabelMineResources>
-  <QRY_DescriptionMineResources>当前指定为资源开采模式，单击以切换为石砖模式</QRY_DescriptionMineResources>
+  <QRY_DescriptionMineResources>当前指定为资源开采模式，单击以切换模式</QRY_DescriptionMineResources>
 
   <QRY_LabelMineBlocks>石砖开采模式</QRY_LabelMineBlocks>
-  <QRY_DescriptionMineBlocks>当前指定为石砖开采模式，单击以切换为资源模式</QRY_DescriptionMineBlocks>
+  <QRY_DescriptionMineBlocks>当前指定为石砖开采模式，单击以切换模式</QRY_DescriptionMineBlocks>
+
+  <QRY_LabelMineChunks>石块开采模式</QRY_LabelMineChunks>
+  <QRY_DescriptionMineChunks>当前指定为石块开采模式，单击以切换模式</QRY_DescriptionMineChunks>
 
   <QRY_ReportNotEnoughStone>采石场需要建造在有更多石质地面的地方</QRY_ReportNotEnoughStone>
   <QRY_InspectQuarryPercent>剩余矿物</QRY_InspectQuarryPercent>
+  <QRY_CommandBedSetOwnerLabel>指定拥有者</QRY_CommandBedSetOwnerLabel>
   <QRY_CommandSetOwnerDesc>指定这个采石场只能被某些殖民者开采</QRY_CommandSetOwnerDesc>
   <QRY_ReportGizmoLackingResearch>需要研究切石科技</QRY_ReportGizmoLackingResearch>
 
   <QRY_TextMote_LargeVein>成功!</QRY_TextMote_LargeVein>
   <QRY_TextMote_MiningFailed>失败...</QRY_TextMote_MiningFailed>
 
-  <QRY_LetterSentQuery>已发送过土壤回填信息</QRY_LetterSentQuery>
-  <QRY_LetterLabel>你可以回填土壤</QRY_LetterLabel>
-  <QRY_LetterText>采石场拆除后，你可以指定一名殖民者并使用“回填土壤”命令将这片回填土改造成可用的地形。</QRY_LetterText>
+  <QRY_LetterSentQuery>已完成回填土壤的新手教程</QRY_LetterSentQuery>
+  <QRY_LetterLabel>回填土壤</QRY_LetterLabel>
+  <QRY_LetterText>采石场拆除后，你可以在建筑菜单的“地板”分类中使用“回填土壤”命令，指派殖民者将采石场留下的碎石地面恢复为可用的土壤地形。</QRY_LetterText>
   <QRY_LabelReclaimSoil>回填土壤</QRY_LabelReclaimSoil>
   <QRY_DescriptionReclaimSoil>将松散的石坑地形恢复为可用的土壤地形</QRY_DescriptionReclaimSoil>
-  <QRY_MessageMustDesignateQuarriedGround>必须置顶采石场解构后留下的地形</QRY_MessageMustDesignateQuarriedGround>
+  <QRY_MessageMustDesignateQuarriedGround>必须指定采石场拆除后留下的地形</QRY_MessageMustDesignateQuarriedGround>
+
+  <QRY_AllowRottable>允许易腐烂物品</QRY_AllowRottable>
+  <QRY_TooltipAllowRottable>允许将易腐烂物品添加到采石场可开采列表中</QRY_TooltipAllowRottable>
+
+  <QRY_SettingsReclaimedSoilFertility>回填土壤肥沃度</QRY_SettingsReclaimedSoilFertility>
+  <QRY_TooltipReclaimedSoilFertility>控制回填土壤的肥沃度。</QRY_TooltipReclaimedSoilFertility>
+
+  <QRY_PlaceAnywhere>任意位置建造</QRY_PlaceAnywhere>
+  <QRY_TooltipPlaceAnywhere>允许在任意位置建造采石场，无视地表是否有可开采石质地形。</QRY_TooltipPlaceAnywhere>
 
   <QRY_LabelAddThing>添加物品到表中</QRY_LabelAddThing>
   <QRY_LabelRemoveThing>从表中移除物品</QRY_LabelRemoveThing>
   <QRY_LabelResetList>重置列表</QRY_LabelResetList>
+  <QRY_RestrictedTo>仅限以下人员</QRY_RestrictedTo>
 
   <QRY_MessageSinkhole>采石场中运动的岩石伤到了{0}</QRY_MessageSinkhole>
 

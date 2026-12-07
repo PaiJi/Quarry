@@ -6,31 +6,43 @@
 	<QRY_SettingsJunkChance>Probabilidad de basura(Incluso trozos): &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsJunkChance>
 	<QRY_SettingsResourceModifier>Modificador de recursos: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
 	<QRY_SettingsChunkChance>Probabilidad de trozos: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
-	<QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; mining operations before quarry is unusable</QRY_DepletionLabel>
+	<QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; operaciones mineras antes de que la cantera quede inutilizable</QRY_DepletionLabel>
+	<QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;Infinitas&lt;/color&gt;&lt;/b&gt; operaciones mineras (la cantera nunca se agota)</QRY_DepletionLabelInfinite>
 	<QRY_DictionaryLabel>Artículos extraíbles y probabilidades</QRY_DictionaryLabel>
 	
-	<QRY_TooltipLetter>Seleccione si la carta de aviso de suelo de reclamación fue enviada . Si es falsa, la carat se enviará la primera vez que se desconstruya una cantera.</QRY_TooltipLetter>
-	<QRY_TooltipJunkChance>Probabilidad de obtener basura. Si no se extrae basura, se extraerá un recurso aleatoreo.</QRY_TooltipJunkChance>
+	<QRY_TooltipLetter>Seleccione si la carta de aviso de suelo de reclamación fue enviada. Si es falsa, la carta se enviará la primera vez que se desconstruya una cantera.</QRY_TooltipLetter>
+	<QRY_TooltipJunkChance>Probabilidad de obtener basura. Si no se extrae basura, se extraerá un recurso aleatorio.</QRY_TooltipJunkChance>
 	<QRY_TooltipResourceModifier>Modificador aplicado a recursos extraídos</QRY_TooltipResourceModifier>
-	<QRY_TooltipChunkChance>Probabilidad de obtener trozos. Si se extrae basura, this is the chance to get chunks instead of rubble.\n\nMining blocks uses chunk chance to determine whether a sufficient amount of stone was mined to make blocks</QRY_TooltipChunkChance>
+	<QRY_TooltipChunkChance>Probabilidad de obtener trozos. Si se extrae basura, esta es la probabilidad de obtener trozos en lugar de escombros.\n\nLa extracción de bloques usa la probabilidad de trozos para determinar si se extrajo suficiente piedra para hacer bloques.</QRY_TooltipChunkChance>
+
+	<QRY_TooltipStopAtPercent>Detiene a los colonos que trabajan en la cantera cuando se supera el porcentaje establecido.</QRY_TooltipStopAtPercent>
+	<QRY_SettingsStopAtPercent>Detener al {0}% de capacidad</QRY_SettingsStopAtPercent>
+
+	<QRY_SettingsMineTimeBase>Ticks base de minería</QRY_SettingsMineTimeBase>
+	<QRY_SettingsMineTimeVar>Ticks máximos de variación</QRY_SettingsMineTimeVar>
+	<QRY_ToolTipTicksAverage>Tiempo base (en ticks) por operación minera</QRY_ToolTipTicksAverage>
+	<QRY_ToolTipTicksVariance>Cuanto mayor sea este número, mayor será el efecto de la habilidad de minería de un colono en el tiempo necesario para minar</QRY_ToolTipTicksVariance>
 	
 	<QRY_LabelHaulMode>Modo transportar</QRY_LabelHaulMode>
 	<QRY_Haul>Acarrear objetos extraídos.</QRY_Haul>
 	<QRY_NotHaul>Ignorar los artículos minados.</QRY_NotHaul>
+	<QRY_RockTypesAvailable>Piedra extraíble</QRY_RockTypesAvailable>
+	<QRY_Chunks>trozos</QRY_Chunks>
+	<QRY_Blocks>bloques</QRY_Blocks>
 
 	<QRY_LabelMineResources>Recursos de cantera</QRY_LabelMineResources>
-	<QRY_DescriptionMineResources>Designa la cantera se extraerá para obtener recursos. Haga clic para cambiar de modo.</QRY_DescriptionMineResources>
+	<QRY_DescriptionMineResources>Designa la cantera para extraer recursos. Haga clic para cambiar de modo.</QRY_DescriptionMineResources>
 
-	<QRY_LabelMineBlocks>Bloques de Cinsel</QRY_LabelMineBlocks>
-	<QRY_DescriptionMineBlocks>Designa la cantera para extraer solo bloques. Click para cambiar modo.</QRY_DescriptionMineBlocks>
+	<QRY_LabelMineBlocks>Bloques de cincel</QRY_LabelMineBlocks>
+	<QRY_DescriptionMineBlocks>Designa la cantera para extraer solo bloques. Clic para cambiar de modo.</QRY_DescriptionMineBlocks>
 
 	<QRY_LabelMineChunks>Cortar trozos</QRY_LabelMineChunks>
-	<QRY_DescriptionMineChunks>Designa la cantera para extraer solo trozos. Click para cambiar modo.</QRY_DescriptionMineChunks>
+	<QRY_DescriptionMineChunks>Designa la cantera para extraer solo trozos. Clic para cambiar de modo.</QRY_DescriptionMineChunks>
 
-	<QRY_ReportNotEnoughStone>La cantera se necesita construir en un área con más pieda no extarída</QRY_ReportNotEnoughStone>
+	<QRY_ReportNotEnoughStone>La cantera necesita construirse en un área con más piedra no extraída</QRY_ReportNotEnoughStone>
 	<QRY_InspectQuarryPercent>Porcentaje de la cantera</QRY_InspectQuarryPercent>
-	<QRY_CommandBedSetOwnerLabel>Establecer Propetario</QRY_CommandBedSetOwnerLabel>
-	<QRY_CommandSetOwnerDesc>Asigna esta cantera para que solo seaextraída por ciertos colonos.</QRY_CommandSetOwnerDesc>
+	<QRY_CommandBedSetOwnerLabel>Establecer propietario</QRY_CommandBedSetOwnerLabel>
+	<QRY_CommandSetOwnerDesc>Asigna esta cantera para que solo sea extraída por ciertos colonos.</QRY_CommandSetOwnerDesc>
 	<QRY_ReportGizmoLackingResearch>Requiere la investigación de cantería.</QRY_ReportGizmoLackingResearch>
 	
 	<QRY_TextMote_LargeVein>Veta grande!</QRY_TextMote_LargeVein>
@@ -38,14 +50,24 @@
 	
 	<QRY_LetterSentQuery>Carta de reclamación de suelo enviada</QRY_LetterSentQuery>
 	<QRY_LetterLabel>Reclamar suelo</QRY_LetterLabel>
-	<QRY_LetterText>Una vez que la cantera ha sido desconstruida, puedes designar colonos para cubrir el suelo rasgado con tierra, para obtener un terrero utilizable donde alguna vez estuvo la cantera. Usar el comando *Relcamar suelo* para designar un área para reclamar.</QRY_LetterText>
+	<QRY_LetterText>Una vez que la cantera ha sido desconstruida, puedes designar colonos para cubrir el suelo rasgado con tierra, para obtener un terreno utilizable donde alguna vez estuvo la cantera. Usar el comando Reclamar suelo para designar un área para reclamar.</QRY_LetterText>
 	<QRY_LabelReclaimSoil>Reclamar suelo</QRY_LabelReclaimSoil>
-	<QRY_DescriptionReclaimSoil>Terreno de piedra rasgado de una cantera en tierra utilizable.</QRY_DescriptionReclaimSoil>
-	<QRY_MessageMustDesignateQuarriedGround>Asignar tierra extríada.</QRY_MessageMustDesignateQuarriedGround>
+	<QRY_DescriptionReclaimSoil>Convierte terreno de piedra suelta de una cantera en suelo utilizable.</QRY_DescriptionReclaimSoil>
+	<QRY_MessageMustDesignateQuarriedGround>Debe designar terreno de cantera.</QRY_MessageMustDesignateQuarriedGround>
+
+	<QRY_AllowRottable>Permitir perecederos</QRY_AllowRottable>
+	<QRY_TooltipAllowRottable>Permite agregar objetos perecederos a la lista de la cantera</QRY_TooltipAllowRottable>
+
+	<QRY_SettingsReclaimedSoilFertility>Fertilidad del suelo reclamado</QRY_SettingsReclaimedSoilFertility>
+	<QRY_TooltipReclaimedSoilFertility>Controla la fertilidad del suelo reclamado.</QRY_TooltipReclaimedSoilFertility>
+
+	<QRY_PlaceAnywhere>Colocar en cualquier lugar</QRY_PlaceAnywhere>
+	<QRY_TooltipPlaceAnywhere>Permite colocar canteras independientemente de los recursos extraíbles.</QRY_TooltipPlaceAnywhere>
 
 	<QRY_LabelAddThing>Agregar a la lista</QRY_LabelAddThing>
 	<QRY_LabelRemoveThing>Quitar de la lista</QRY_LabelRemoveThing>
 	<QRY_LabelResetList>Restablecer</QRY_LabelResetList>
+	<QRY_RestrictedTo>Restringido a</QRY_RestrictedTo>
 	
 	<QRY_MessageSinkhole>Algunas rocas movedizas de la cantera han herido a {0}.</QRY_MessageSinkhole>
 

@@ -7,16 +7,28 @@
 	<QRY_SettingsResourceModifier>Модификатор ресурсов: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
 	<QRY_SettingsChunkChance>Шанс добычи обломка: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
 	<QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; количество операций по добыче до истощения карьера</QRY_DepletionLabel>
+	<QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;Бесконечные&lt;/color&gt;&lt;/b&gt; операции по добыче (карьер не истощается)</QRY_DepletionLabelInfinite>
 	<QRY_DictionaryLabel>Добываемые предметы и шансы</QRY_DictionaryLabel>
 	
 	<QRY_TooltipLetter>Определяет отправку сообщения о восстановлении почвы. Если выключено, сообщение будет отправлено при первой разборке карьера.</QRY_TooltipLetter>
-	<QRY_TooltipJunkChance>Шанс добыть мусор. Если мусор не добыт, то будет выкопан случайный ресурс..</QRY_TooltipJunkChance>
+	<QRY_TooltipJunkChance>Шанс добыть мусор. Если мусор не добыт, то будет выкопан случайный ресурс.</QRY_TooltipJunkChance>
 	<QRY_TooltipResourceModifier>Модификатор, применяемый к добытым ресурсам</QRY_TooltipResourceModifier>
-	<QRY_TooltipChunkChance>Шанс добыть обломок. Если выкопан хлам, появляется шанс добыть обломок вместо мусора. \n\nMining blocks uses chunk chance to determine whether a sufficient amount of stone was mined to make blocks</QRY_TooltipChunkChance>
+	<QRY_TooltipChunkChance>Шанс добыть обломок. Если выкопан хлам, появляется шанс добыть обломок вместо мусора.\n\nПри добыче блоков шанс обломка определяет, достаточно ли камня добыто для создания блоков.</QRY_TooltipChunkChance>
+
+	<QRY_TooltipStopAtPercent>Останавливает работу колонистов в карьере при превышении указанного процента.</QRY_TooltipStopAtPercent>
+	<QRY_SettingsStopAtPercent>Останавливать при {0}% выработки</QRY_SettingsStopAtPercent>
+
+	<QRY_SettingsMineTimeBase>Базовое время добычи (тики)</QRY_SettingsMineTimeBase>
+	<QRY_SettingsMineTimeVar>Макс. разброс времени (тики)</QRY_SettingsMineTimeVar>
+	<QRY_ToolTipTicksAverage>Базовое время (в тиках) на одну операцию добычи</QRY_ToolTipTicksAverage>
+	<QRY_ToolTipTicksVariance>Чем выше это значение, тем сильнее навык горного дела колониста влияет на время добычи</QRY_ToolTipTicksVariance>
 	
 	<QRY_LabelHaulMode>Режим переноски</QRY_LabelHaulMode>
 	<QRY_Haul>Переноска выкопанных предметов.</QRY_Haul>
 	<QRY_NotHaul>Игнорировать выкопанные предметы.</QRY_NotHaul>
+	<QRY_RockTypesAvailable>Добываемый камень</QRY_RockTypesAvailable>
+	<QRY_Chunks>обломки</QRY_Chunks>
+	<QRY_Blocks>блоки</QRY_Blocks>
 
 	<QRY_LabelMineResources>Добывать ресурсы</QRY_LabelMineResources>
 	<QRY_DescriptionMineResources>Назначить карьер для добычи ресурсов. Нажмите, чтобы поменять режим.</QRY_DescriptionMineResources>
@@ -25,13 +37,13 @@
 	<QRY_DescriptionMineBlocks>Назначить карьер для добычи каменных блоков. Нажмите, чтобы поменять режим.</QRY_DescriptionMineBlocks>
 
 	<QRY_LabelMineChunks>Вырезать обломки</QRY_LabelMineChunks>
-	<QRY_DescriptionMineChunks>Назначить карьер для добычи каменных обломков Нажмите, чтобы поменять режим.</QRY_DescriptionMineChunks>
+	<QRY_DescriptionMineChunks>Назначить карьер для добычи каменных обломков. Нажмите, чтобы поменять режим.</QRY_DescriptionMineChunks>
 
 	<QRY_ReportNotEnoughStone>Карьер должен быть построен в зоне с неиспользованным для добычи каменным покрытием</QRY_ReportNotEnoughStone>
 	<QRY_InspectQuarryPercent>Процент выработки карьера</QRY_InspectQuarryPercent>
 	<QRY_CommandBedSetOwnerLabel>Назначить владельца</QRY_CommandBedSetOwnerLabel>
 	<QRY_CommandSetOwnerDesc>Назначить этот карьер только для определённых колонистов.</QRY_CommandSetOwnerDesc>
-	<QRY_ReportGizmoLackingResearch>Требуется иследованная обработка камня.</QRY_ReportGizmoLackingResearch>
+	<QRY_ReportGizmoLackingResearch>Требуется исследованная обработка камня.</QRY_ReportGizmoLackingResearch>
 	
 	<QRY_TextMote_LargeVein>Большая жила!</QRY_TextMote_LargeVein>
 	<QRY_TextMote_MiningFailed>Провал...</QRY_TextMote_MiningFailed>
@@ -45,11 +57,18 @@
 
 	<QRY_AllowRottable>Разрешить гнилое</QRY_AllowRottable>
 	<QRY_TooltipAllowRottable>Позволяет добавлять гниющие предметы в список для карьера</QRY_TooltipAllowRottable>
+
+	<QRY_SettingsReclaimedSoilFertility>Плодородие восстановленной почвы</QRY_SettingsReclaimedSoilFertility>
+	<QRY_TooltipReclaimedSoilFertility>Управляет плодородием восстановленной почвы.</QRY_TooltipReclaimedSoilFertility>
+
+	<QRY_PlaceAnywhere>Размещать где угодно</QRY_PlaceAnywhere>
+	<QRY_TooltipPlaceAnywhere>Позволяет размещать карьеры независимо от наличия добываемых ресурсов.</QRY_TooltipPlaceAnywhere>
 	
 	<QRY_LabelAddThing>Добавить в список</QRY_LabelAddThing>
 	<QRY_LabelRemoveThing>Убрать из списка</QRY_LabelRemoveThing>
 	<QRY_LabelResetList>Очистить список</QRY_LabelResetList>
+	<QRY_RestrictedTo>Ограничено</QRY_RestrictedTo>
 	
-	<QRY_MessageSinkhole>Камни в карьере были повреждены {0}.</QRY_MessageSinkhole>
+	<QRY_MessageSinkhole>Падающие камни в карьере ранили {0}.</QRY_MessageSinkhole>
 
 </LanguageData>

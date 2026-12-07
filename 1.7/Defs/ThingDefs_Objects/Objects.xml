@@ -143,7 +143,7 @@
 		<altitudeLayer>LowPlant</altitudeLayer>
 		<passability>Standable</passability>
 		<castEdgeShadows>false</castEdgeShadows>
-		<designationCategory>Misc</designationCategory>
+		<designationCategory>Production</designationCategory>
 		<pathCost>0</pathCost>
 		<fillPercent>0</fillPercent>
 		<coversFloor>true</coversFloor>

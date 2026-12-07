@@ -4,23 +4,37 @@
   <QRY_Quarry>Steinbruch</QRY_Quarry>
   <QRY_SettingsDepletionPercent>Anzahl der Bergbauarbeiten</QRY_SettingsDepletionPercent>
   <QRY_SettingsJunkChance>Gerümpelchance (inkl. Brocken): &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsJunkChance>
-  <QRY_SettingsChunkChance>Gerümpelchance: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
-  <QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; Kein Bergbau vor Errichten eines Steinbruchs möglich.</QRY_DepletionLabel>
+  <QRY_SettingsResourceModifier>Ressourcenmodifikator: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
+  <QRY_SettingsChunkChance>Brockenchance: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
+  <QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; Bergbauarbeiten, bevor der Steinbruch erschöpft ist</QRY_DepletionLabel>
+  <QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;Unendliche&lt;/color&gt;&lt;/b&gt; Bergbauarbeiten (Steinbruch erschöpft sich nie)</QRY_DepletionLabelInfinite>
   <QRY_DictionaryLabel>Abbaufähige Gegenstände und dessen Chancen</QRY_DictionaryLabel>
 
   <QRY_TooltipLetter>Wähle aus, ob die Bodenrückgewinnung bereits erteilt wurde. Wenn abgewählt, wird der Befehl gesendet, wenn ein Steinbruch zum ersten Mal dekonstruiert wird.</QRY_TooltipLetter>
   <QRY_TooltipJunkChance>Chance, Gerümpel zu finden. Wenn das Gerümpel nicht abgebaut wird, wird eine zufällige Ressource abgebaut.</QRY_TooltipJunkChance>
-  <QRY_TooltipChunkChance>Chance, verwertbares Material zu finden. Wenn der Schutt abgebaut wurde, gibt es eine Chance, verwertbare Brocken zu finden, anstatt von Schutt.\n</QRY_TooltipChunkChance>
+  <QRY_TooltipResourceModifier>Modifikator für abgebaute Ressourcen</QRY_TooltipResourceModifier>
+  <QRY_TooltipChunkChance>Chance, verwertbares Material zu finden. Wenn der Schutt abgebaut wurde, gibt es eine Chance, verwertbare Brocken zu finden, anstatt von Schutt.\n\nBeim Abbau von Steinblöcken bestimmt die Brockenchance, ob genügend Stein für Blöcke abgebaut wurde.</QRY_TooltipChunkChance>
+
+  <QRY_TooltipStopAtPercent>Stoppt Kolonisten bei der Arbeit im Steinbruch, wenn der eingestellte Prozentsatz überschritten wird.</QRY_TooltipStopAtPercent>
+  <QRY_SettingsStopAtPercent>Bei {0}% Kapazität stoppen</QRY_SettingsStopAtPercent>
+
+  <QRY_SettingsMineTimeBase>Basis-Abbau-Ticks</QRY_SettingsMineTimeBase>
+  <QRY_SettingsMineTimeVar>Max. Varianz-Ticks</QRY_SettingsMineTimeVar>
+  <QRY_ToolTipTicksAverage>Basiszeit (in Ticks) pro Abbauvorgang</QRY_ToolTipTicksAverage>
+  <QRY_ToolTipTicksVariance>Je höher dieser Wert ist, desto stärker beeinflusst die Bergbaufähigkeit eines Kolonisten die Abbauzeit</QRY_ToolTipTicksVariance>
 
   <QRY_LabelHaulMode>Transport-Modus</QRY_LabelHaulMode>
   <QRY_Haul>Trage abgebautes Material.</QRY_Haul>
   <QRY_NotHaul>Ignoriere abgebautes Material.</QRY_NotHaul>
+  <QRY_RockTypesAvailable>Abbaubarer Stein</QRY_RockTypesAvailable>
+  <QRY_Chunks>Steinbrocken</QRY_Chunks>
+  <QRY_Blocks>Steinblöcke</QRY_Blocks>
 
   <QRY_LabelMineResources>Ressourcen</QRY_LabelMineResources>
   <QRY_DescriptionMineResources>Lege für den Steinbruch fest, das hier Ressourcen abgebaut werden sollen. Klicke hier, um den Modus zu wechseln.</QRY_DescriptionMineResources>
 
   <QRY_LabelMineBlocks>Steinblöcke</QRY_LabelMineBlocks>
-  <QRY_DescriptionMineBlocks>Lege für den Steinbruch fest, das hier Steinblöcke abgebaut werden sollen. Klicke hier , um den Modus zu wechseln.</QRY_DescriptionMineBlocks>
+  <QRY_DescriptionMineBlocks>Lege für den Steinbruch fest, das hier Steinblöcke abgebaut werden sollen. Klicke hier, um den Modus zu wechseln.</QRY_DescriptionMineBlocks>
 
   <QRY_LabelMineChunks>Steinbrocken</QRY_LabelMineChunks>
   <QRY_DescriptionMineChunks>Lege für den Steinbruch fest, das hier Steinbrocken abgebaut werden sollen. Klicke hier, um den Modus zu wechseln.</QRY_DescriptionMineChunks>
@@ -41,10 +55,20 @@
   <QRY_DescriptionReclaimSoil>Verwandel loses Steingelände aus einem Steinbruch in nutzbares Bodengelände.</QRY_DescriptionReclaimSoil>
   <QRY_MessageMustDesignateQuarriedGround>Muss auf Steinbruchboden angewendet werden.</QRY_MessageMustDesignateQuarriedGround>
 
+  <QRY_AllowRottable>Verderbliches erlauben</QRY_AllowRottable>
+  <QRY_TooltipAllowRottable>Erlaubt es, verderbliche Gegenstände zur Steinbruchliste hinzuzufügen</QRY_TooltipAllowRottable>
+
+  <QRY_SettingsReclaimedSoilFertility>Fruchtbarkeit rückgewonnenen Bodens</QRY_SettingsReclaimedSoilFertility>
+  <QRY_TooltipReclaimedSoilFertility>Steuert die Fruchtbarkeit von rückgewonnenem Boden.</QRY_TooltipReclaimedSoilFertility>
+
+  <QRY_PlaceAnywhere>Überall platzierbar</QRY_PlaceAnywhere>
+  <QRY_TooltipPlaceAnywhere>Erlaubt es, Steinbrüche unabhängig von abbaubaren Ressourcen zu platzieren.</QRY_TooltipPlaceAnywhere>
+
   <QRY_LabelAddThing>Zur Liste hinzufügen</QRY_LabelAddThing>
   <QRY_LabelRemoveThing>Von Liste entfernen</QRY_LabelRemoveThing>
   <QRY_LabelResetList>Liste zurücksetzen</QRY_LabelResetList>
+  <QRY_RestrictedTo>Beschränkt auf</QRY_RestrictedTo>
 
-  <QRY_MessageSinkhole>Herumfliegende Steine ​​im Steinbruch haben {0} verletzt.</QRY_MessageSinkhole>
+  <QRY_MessageSinkhole>Herumfliegende Steine im Steinbruch haben {0} verletzt.</QRY_MessageSinkhole>
 
 </LanguageData>

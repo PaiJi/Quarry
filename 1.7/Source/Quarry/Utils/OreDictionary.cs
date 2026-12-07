@@ -78,10 +78,17 @@ namespace Quarry {
 
 
 		public static float WeightAsPercentageOf(this List<ThingCountExposable> dictionary, int weight) {
-			float sum = 0;
+			if (dictionary == null || dictionary.Count == 0 || weight <= 0) {
+				return 0f;
+			}
+
+			float sum = 0f;
 
 			for (int i = 0; i < dictionary.Count; i++) {
 				sum += dictionary[i].count;
+			}
+			if (sum <= 0f) {
+				return 0f;
 			}
 			return (weight / sum) * 100f;
 		}

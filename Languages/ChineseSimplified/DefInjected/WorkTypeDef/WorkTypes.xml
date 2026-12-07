@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <QuarryMining.labelShort>采石</QuarryMining.labelShort>
+  <QuarryMining.pawnLabel>采石工</QuarryMining.pawnLabel>
+  <QuarryMining.gerundLabel>采石</QuarryMining.gerundLabel>
+  <QuarryMining.description>在采石场中挖掘与钻探。</QuarryMining.description>
+  <QuarryMining.verb>采石</QuarryMining.verb>
+
+</LanguageData>

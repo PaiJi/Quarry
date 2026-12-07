@@ -276,3 +276,8 @@ paket-files/
 
 # Harmony added as mod dependency
 1.6/Assemblies/0Harmony.dll
+1.7/Assemblies/0Harmony.dll
+
+# Local packaging & macOS
+*.zip
+.DS_Store

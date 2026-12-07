@@ -58,7 +58,7 @@ namespace Quarry
 			}
 			else
 			{
-				Widgets.Label(leftRect, "QRY_DepletionLabel".Translate("Infinite"));
+				Widgets.Label(leftRect, "QRY_DepletionLabelInfinite".Translate());
 			}
 
 			//Increment timer value by -100 (button).

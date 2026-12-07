@@ -7,6 +7,7 @@
 	<QRY_SettingsResourceModifier>Resource modifier: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsResourceModifier>
 	<QRY_SettingsChunkChance>Chunk chance: &lt;b&gt;&lt;color=orange&gt;{0}%&lt;/color&gt;&lt;/b&gt;</QRY_SettingsChunkChance>
 	<QRY_DepletionLabel>&lt;b&gt;&lt;color=orange&gt;{0}&lt;/color&gt;&lt;/b&gt; mining operations before quarry is unusable</QRY_DepletionLabel>
+	<QRY_DepletionLabelInfinite>&lt;b&gt;&lt;color=orange&gt;Infinite&lt;/color&gt;&lt;/b&gt; mining operations (quarry never depletes)</QRY_DepletionLabelInfinite>
 	<QRY_DictionaryLabel>Mineable Items and Chances</QRY_DictionaryLabel>
 	
 	<QRY_TooltipLetter>Select whether or not the soil reclamation letter has already been sent. If false, the letter will be sent the first time a quarry is deconstructed.</QRY_TooltipLetter>
@@ -15,7 +16,7 @@
 	<QRY_TooltipChunkChance>Chance to get a chunk. If junk is mined, this is the chance to get chunks instead of rubble.\n\nMining blocks uses chunk chance to determine whether a sufficient amount of stone was mined to make blocks</QRY_TooltipChunkChance>
 	
 	
-	<QRY_TooltipStopAtPercent>Stop pawns working in the qurry when over the percentage set.</QRY_TooltipStopAtPercent>
+	<QRY_TooltipStopAtPercent>Stop pawns working in the quarry when over the percentage set.</QRY_TooltipStopAtPercent>
 	<QRY_SettingsStopAtPercent>Stop when at {0}% capacity</QRY_SettingsStopAtPercent>
 	
 	<QRY_SettingsMineTimeBase>Base Mining Ticks</QRY_SettingsMineTimeBase>
@@ -27,6 +28,8 @@
 	<QRY_Haul>Haul mined items.</QRY_Haul>
 	<QRY_NotHaul>Ignore mined items.</QRY_NotHaul>
 	<QRY_RockTypesAvailable>Quarryable stone</QRY_RockTypesAvailable>
+	<QRY_Chunks>chunks</QRY_Chunks>
+	<QRY_Blocks>blocks</QRY_Blocks>
 
 	<QRY_LabelMineResources>Quarry Resources</QRY_LabelMineResources>
 	<QRY_DescriptionMineResources>Designate the quarry to be mined for resources. Click to switch modes.</QRY_DescriptionMineResources>
@@ -60,7 +63,7 @@
 	<QRY_TooltipReclaimedSoilFertility>Controls the fertility of reclaimed soil.</QRY_TooltipReclaimedSoilFertility>
 	
 	<QRY_PlaceAnywhere>Place Anywhere</QRY_PlaceAnywhere>
-	<QRY_TooltipPlaceAnywhere>Allows quarries to be placed reguardless of quarryable resources.</QRY_TooltipPlaceAnywhere>
+	<QRY_TooltipPlaceAnywhere>Allows quarries to be placed regardless of quarryable resources.</QRY_TooltipPlaceAnywhere>
 	
 	<QRY_LabelAddThing>Add to list</QRY_LabelAddThing>
 	<QRY_LabelRemoveThing>Remove from list</QRY_LabelRemoveThing>

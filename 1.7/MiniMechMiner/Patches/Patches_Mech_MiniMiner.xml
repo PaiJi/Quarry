@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="Mech_MiniMiner"]/race/mechEnabledWorkTypes</xpath>
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[defName="Mech_MiniMiner"]/race/mechEnabledWorkTypes[not(li="QuarryMining")]</xpath>
 		<value>
 			<li>QuarryMining</li>
 		</value>

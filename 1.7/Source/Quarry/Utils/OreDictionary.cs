@@ -47,14 +47,15 @@ namespace Quarry {
 				else newDict.Find(x => ore == x.thingDef).weight = ValueForMineableOre(ore);
 			}
 
-			// Get the rarest ore in the list
-			int num = MaxWeight;
+			// Get the rarest mineable ore in the list (ignore zero-weight ores)
+			int rarest = int.MaxValue;
 			for (int i = 0; i < newDict.Count; i++) {
-				if (newDict[i].count < num) {
-					num = newDict[i].count;
+				int weight = EffectiveWeight(newDict[i]);
+				if (weight > 0 && weight < rarest) {
+					rarest = weight;
 				}
 			}
-			num += num / 2;
+			int num = rarest == int.MaxValue ? 0 : (int)Math.Min((long)rarest + rarest / 2, MaxWeight);
 
 			// Manually add components
 			if (rebuild || !newDict.Any(x => ThingDefOf.ComponentIndustrial == x.thingDef)) newDict.Add(new ThingCountExposable(ThingDefOf.ComponentIndustrial, num));

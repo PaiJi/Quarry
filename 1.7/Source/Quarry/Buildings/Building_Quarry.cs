@@ -540,18 +540,19 @@ namespace Quarry
                 }
             }
 
-            // Try to give resources
             if (req == ResourceRequest.Resources)
             {
+                ThingDef resource = OreDictionary.TakeOne();
+                if (resource == null)
+                {
+                    mote = MoteType.Failure;
+                    return ThingDefOf.Filth_RubbleRock;
+                }
                 singleSpawn = false;
-
-                return OreDictionary.TakeOne();
+                return resource;
             }
             // The quarry was most likely toggled off while a pawn was still working. Give junk
-            else
-            {
-                return ThingDefOf.Filth_RubbleRock;
-            }
+            return ThingDefOf.Filth_RubbleRock;
         }
 
 

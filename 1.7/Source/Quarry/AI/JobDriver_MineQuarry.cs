@@ -175,45 +175,21 @@ namespace Quarry
                         // This shouldn't happen at all, but if it does let's add a little reward instead of just giving rubble
                         def = ThingDefOf.ChunkSlagSteel;
                     }
-                    bool component = def == ThingDefOf.ComponentIndustrial || def == ThingDefOf.ComponentSpacer;
                     Thing haulableResult = ThingMaker.MakeThing(def);
-                    if (!singleSpawn && !component)
+                    if (!singleSpawn && def.stackLimit > 1)
                     {
-                        int sub = (int)(def.BaseMarketValue / 2f);
-                        sub = Mathf.Clamp(sub, 0, 10);
-                        //patching rng for multiplayer - Cody Spring
-                        /*
-                        if (MP.IsInMultiplayer)
+                        if (def == ThingDefOf.ComponentIndustrial || def == ThingDefOf.ComponentSpacer)
                         {
-                            Rand.PushState();
-                            stackCount += Mathf.Min(Rand.RangeInclusive(15 - sub, 40 - (sub * 2)), def.stackLimit - 1);
-                            stackCount = (int)((stackCount * QuarrySettings.resourceModifer) * GetActor().GetStatValue(StatDefOf.MiningYield));
-                            Rand.PopState();
-                        }
-                        else
-                        */
-                        {
-                            stackCount += Mathf.Min(Rand.RangeInclusive(15 - sub, 40 - (sub * 2)), def.stackLimit - 1);
-                            stackCount = (int)((stackCount * QuarrySettings.resourceModifer) * GetActor().GetStatValue(StatDefOf.MiningYield));
-                        }
-                    }
-
-                    if (component)
-                    {
-                        int limit = def == ThingDefOf.ComponentIndustrial ? 5 : 1;
-                        //changing from UnityEngine random to Verse random and patching for multiplayer
-                        /*
-                        if (MP.IsInMultiplayer)
-                        {
-                            Rand.PushState();
-                            stackCount += Rand.Range(0, limit);
-                            Rand.PopState();
-                        }
-                        else
-                        */
-                        {
+                            int limit = def == ThingDefOf.ComponentIndustrial ? 5 : 1;
                             stackCount += Rand.Range(0, limit);
                         }
+                        else
+                        {
+                            int sub = Mathf.Clamp((int)(def.BaseMarketValue / 2f), 0, 10);
+                            stackCount += Mathf.Min(Rand.RangeInclusive(15 - sub, 40 - (sub * 2)), def.stackLimit - 1);
+                            stackCount = (int)(stackCount * QuarrySettings.resourceModifer * GetActor().GetStatValue(StatDefOf.MiningYield));
+                        }
+                        stackCount = Mathf.Clamp(stackCount, 1, def.stackLimit);
                     }
 
                     haulableResult.stackCount = stackCount;

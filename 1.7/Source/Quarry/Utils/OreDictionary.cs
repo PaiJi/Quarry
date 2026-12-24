@@ -77,81 +77,34 @@ namespace Quarry {
 		}
 
 
-		public static float WeightAsPercentageOf(this List<ThingCountExposable> dictionary, int weight) {
-			if (dictionary == null || dictionary.Count == 0 || weight <= 0) {
-				return 0f;
-			}
+		private static int EffectiveWeight(ThingCountExposable entry) =>
+			entry?.Loaded == true && entry.count > 0 ? entry.count : 0;
 
-			float sum = 0f;
-
-			for (int i = 0; i < dictionary.Count; i++) {
-				sum += dictionary[i].count;
-			}
-			if (sum <= 0f) {
-				return 0f;
-			}
-			return (weight / sum) * 100f;
+		private static int TotalWeight(List<ThingCountExposable> entries) {
+			int total = 0;
+			foreach (var entry in entries) total += EffectiveWeight(entry);
+			return total;
 		}
 
+		public static float WeightAsPercentageOf(this List<ThingCountExposable> dictionary, int weight) {
+			if (dictionary == null || weight <= 0) return 0f;
+			int total = TotalWeight(dictionary);
+			return total > 0 ? 100f * weight / total : 0f;
+		}
 
-        public static ThingDef TakeOne() {
-        // Make sure there is a dictionary to work from
-            if (QuarrySettings.oreDictionary == null) {
-				    Build(true);
-			    }
+		public static ThingDef TakeOne() {
+			if (QuarrySettings.oreDictionary == null) Build(true);
+			var entries = QuarrySettings.oreDictionary;
+			int total = TotalWeight(entries);
+			if (total == 0) return null;
 
-			    // Sorts the weight list
-			    List<ThingCountExposable> sortedWeights = Sort(QuarrySettings.oreDictionary);
-
-              // Sums all weights
-              int sum = 0;
-			        for (int i = 0; i < QuarrySettings.oreDictionary.Count; i++) {
-				        sum += QuarrySettings.oreDictionary[i].count;
-			        }
-
-			// Randomizes a number from Zero to Sum
-			/*since there was a system rand here, calling verse.rand's push and pop state won't do anything.
-			 * so I'm getting rid of the system rand and replacing it with a verse rand. - Cody Spring*/
-			int roll;
-			/*
-			if (MP.IsInMultiplayer)
-			{
-				Rand.PushState();
-				roll = Rand.Range(0, sum);
-				Rand.PopState();
+			int roll = Rand.Range(0, total);
+			foreach (var entry in entries) {
+				int weight = EffectiveWeight(entry);
+				if (roll < weight) return entry.thingDef;
+				roll -= weight;
 			}
-			else
-			*/
-			{
-				roll = Rand.Range(0, sum);
-			}
-              // Finds chosen item based on weight
-              ThingDef selected = sortedWeights[sortedWeights.Count - 1].thingDef;
-			        for (int j = 0; j < sortedWeights.Count; j++) {
-				        if (roll < sortedWeights[j].count) {
-					        selected = sortedWeights[j].thingDef;
-					        break;
-				        }
-				        roll -= sortedWeights[j].count;
-			        }
-
-              // Returns the selected item
-            return selected;
-        }
-
-
-        private static List<ThingCountExposable> Sort(List<ThingCountExposable> weights) {
-			    List<ThingCountExposable> list = new List<ThingCountExposable>(weights);
-
-          // Sorts the Weights List for randomization later
-          list.Sort(
-              delegate (ThingCountExposable firstPair,
-										    ThingCountExposable nextPair) {
-                        return firstPair.count.CompareTo(nextPair.count);
-                       }
-           );
-
-          return list;
-        }
+			return null;
+		}
     }
 }

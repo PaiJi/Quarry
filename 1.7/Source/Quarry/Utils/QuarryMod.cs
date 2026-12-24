@@ -107,6 +107,8 @@ namespace Quarry
 			list.End();
 			{
 
+				// Keep the original entries, not their indices: missing mods can leave hidden rows.
+				var entries = QuarrySettings.oreDictionary.Where(entry => entry?.Loaded == true).ToList();
 				Rect DictInterfaceRect = bottomRect.TopPart(0.25f).Rounded();
 				{
 					Rect labelRect = DictInterfaceRect.TopPart(0.75f).Rounded();
@@ -129,14 +131,7 @@ namespace Quarry
 																					orderby t.label
 																					select t) {
 
-							bool skip = false;
-							for (int i = 0; i < QuarrySettings.oreDictionary.Count; i++) {
-								if (QuarrySettings.oreDictionary[i].thingDef == current) {
-									skip = true;
-									break;
-								}
-							};
-							if (skip) continue;
+							if (entries.Any(entry => entry.thingDef == current)) continue;
 
 							thingList.Add(new FloatMenuOption(current.LabelCap, delegate {
 								QuarrySettings.oreDictionary.Add(new ThingCountExposable(current, 1));
@@ -147,19 +142,11 @@ namespace Quarry
 					}
 
 					// Remove an entry from the dictionary
-					if (Widgets.ButtonText(rmvRect, Static.LabelRemoveThing) && QuarrySettings.oreDictionary.Count >= 2) {
+					if (Widgets.ButtonText(rmvRect, Static.LabelRemoveThing) && entries.Count >= 2) {
 						List<FloatMenuOption> thingList = new List<FloatMenuOption>();
-						foreach (ThingCountExposable current in from t in QuarrySettings.oreDictionary
-																										orderby t.thingDef.label
-																										select t) {
-							ThingDef localTd = current.thingDef;
-							thingList.Add(new FloatMenuOption(localTd.LabelCap, delegate {
-								for (int i = 0; i < QuarrySettings.oreDictionary.Count; i++) {
-									if (QuarrySettings.oreDictionary[i].thingDef == localTd) {
-										QuarrySettings.oreDictionary.Remove(QuarrySettings.oreDictionary[i]);
-										break;
-									}
-								};
+						foreach (var entry in entries.OrderBy(e => e.thingDef.label)) {
+							thingList.Add(new FloatMenuOption(entry.thingDef.LabelCap, delegate {
+								QuarrySettings.oreDictionary.Remove(entry);
 							}));
 						}
 						FloatMenu menu = new FloatMenu(thingList);
@@ -180,12 +167,11 @@ namespace Quarry
 					Rect viewRect = new Rect(0f, 0f, position.width - 16f, scrollViewHeight);
 
 					float num = 0f;
-					List<ThingCountExposable> dict = new List<ThingCountExposable>(QuarrySettings.oreDictionary.Where(x=> x.Loaded));
 
 					GUI.BeginGroup(position);
 					Widgets.BeginScrollView(outRect, ref scrollPosition, viewRect, true);
 
-					foreach (var tc in dict.Select((value, index) => new { index, value })) {
+					foreach (var entry in entries) {
 						Rect entryRect = new Rect(0f, num, viewRect.width, 32);
 						Rect iconRect = entryRect.LeftPartPixels(32);
 						Rect labelRect = new Rect(entryRect.LeftThird().x + 33f, entryRect.y, entryRect.LeftThird().width - 33f, entryRect.height);
@@ -193,28 +179,19 @@ namespace Quarry
 						Rect pctRect = new Rect(entryRect.LeftHalf().RightPartPixels(41).x, entryRect.y, 40f, entryRect.height);
 						Rect sliderRect = new Rect(entryRect.RightHalf().x, entryRect.y, entryRect.RightHalf().width, entryRect.height);
 
-						Widgets.ThingIcon(iconRect, tc.value.thingDef);
-						Widgets.Label(labelRect, tc.value.thingDef.LabelCap);
-						Widgets.Label(pctRect, $"{QuarrySettings.oreDictionary.WeightAsPercentageOf(tc.value.count).ToStringDecimal()}%");
-						int val = tc.value.count;
+						Widgets.ThingIcon(iconRect, entry.thingDef);
+						Widgets.Label(labelRect, entry.thingDef.LabelCap);
+						Widgets.Label(pctRect, $"{entries.WeightAsPercentageOf(entry.count).ToStringDecimal()}%");
 						string nullString = null;
-						Widgets.TextFieldNumeric(
-							texEntryRect,
-							ref QuarrySettings.oreDictionary[tc.index].count,
-							ref nullString,
-							0, OreDictionary.MaxWeight);
-						val = Widgets.HorizontalSlider(
-							sliderRect,
-							QuarrySettings.oreDictionary[tc.index].count, 0f, OreDictionary.MaxWeight, true
+						Widgets.TextFieldNumeric(texEntryRect, ref entry.count, ref nullString, 0, OreDictionary.MaxWeight);
+						entry.count = Widgets.HorizontalSlider(
+							sliderRect, entry.count, 0f, OreDictionary.MaxWeight, true
 						).RoundToAsInt(1);
-						if (val != QuarrySettings.oreDictionary[tc.index].count) {
-							QuarrySettings.oreDictionary[tc.index].count = val;
-						}
 
 						if (Mouse.IsOver(entryRect)) {
 							Widgets.DrawHighlight(entryRect);
 						}
-						TooltipHandler.TipRegion(entryRect.LeftThird(), tc.value.thingDef.description);
+						TooltipHandler.TipRegion(entryRect.LeftThird(), entry.thingDef.description);
 
 						num += 32f;
 						scrollViewHeight = num;

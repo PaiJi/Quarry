@@ -486,7 +486,6 @@ namespace Quarry
                 QuarryMined();
             }
 
-            Rand.PushState();
             // Determine if the mining job resulted in a sinkhole event, based on game difficulty
             if (jobsCompleted % SinkholeFrequency == 0 && Rand.Chance(Find.Storyteller.difficulty.deepDrillInfestationChanceFactor / 50f))
             {
@@ -494,11 +493,9 @@ namespace Quarry
                 // The sinkhole damages the quarry a little
                 QuarryMined(Rand.RangeInclusive(1, 3));
             }
-            Rand.PopState();
+
             // Cache values since this process is convoluted and the values need to remain the same
-            Rand.PushState();
             bool junkMined = Rand.Chance(QuarrySettings.junkChance / 100f);
-            Rand.PopState();
 
             if (req == ResourceRequest.Chunks)
             {
@@ -526,10 +523,7 @@ namespace Quarry
             // Try to give junk before resources. This simulates only mining chunks or useless rubble
             if (junkMined)
             {
-                Rand.PushState();
-                bool junk = (Rand.Chance(QuarrySettings.chunkChance / 100f));
-                Rand.PopState();
-                if (junk)
+                if (Rand.Chance(QuarrySettings.chunkChance / 100f))
                 {
                     return ChunksUnder.RandomElement();
                 }
@@ -540,18 +534,19 @@ namespace Quarry
                 }
             }
 
-            // Try to give resources
             if (req == ResourceRequest.Resources)
             {
+                ThingDef resource = OreDictionary.TakeOne();
+                if (resource == null)
+                {
+                    mote = MoteType.Failure;
+                    return ThingDefOf.Filth_RubbleRock;
+                }
                 singleSpawn = false;
-
-                return OreDictionary.TakeOne();
+                return resource;
             }
             // The quarry was most likely toggled off while a pawn was still working. Give junk
-            else
-            {
-                return ThingDefOf.Filth_RubbleRock;
-            }
+            return ThingDefOf.Filth_RubbleRock;
         }
 
 
